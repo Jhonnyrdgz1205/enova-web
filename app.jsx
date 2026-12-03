@@ -332,7 +332,7 @@ function Calculator() {
   // Rate promedio SV ~$0.22/kWh; producción ~130 kWh/mes por kWp instalado.
   const RANGES = {
     residencial: { min: 30,  max: 500,  step: 10,  coverage: 0.90, start: 150,
-      note: '*Hasta 90% de ahorro. Cada hogar es distinto.' },
+      note: '*Ahorro de hasta 90%, según tu consumo y las condiciones de tu hogar.' },
     comercial:   { min: 600, max: 1500, step: 50,  coverage: 0.80 },
     industrial:  { min: 1600, max: 7000, step: 100, coverage: 0.80 },
   };
