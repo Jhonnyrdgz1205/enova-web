@@ -581,7 +581,7 @@ function App() {
     if (!id) return;
     const go = () => {
       const el = document.getElementById(id);
-      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 28, behavior: "instant" });
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 16, behavior: "instant" });
     };
     const timers = [0, 300, 900, 1800].map((ms) => setTimeout(go, ms));
     window.addEventListener("load", go);
