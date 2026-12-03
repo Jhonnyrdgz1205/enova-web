@@ -331,13 +331,14 @@ function Calculator() {
   // Rangos, cobertura de ahorro y paso del slider por categoría.
   // Rate promedio SV ~$0.22/kWh; producción ~130 kWh/mes por kWp instalado.
   const RANGES = {
-    residencial: { min: 150, max: 500,  step: 10,  coverage: 0.80 },
+    residencial: { min: 30,  max: 500,  step: 10,  coverage: 0.90, start: 150,
+      note: '*Hasta 90% de ahorro. Cada hogar es distinto: en tu visita técnica sin costo te decimos cuánto puedes ahorrar tú.' },
     comercial:   { min: 600, max: 1500, step: 50,  coverage: 0.80 },
     industrial:  { min: 1600, max: 7000, step: 100, coverage: 0.80 },
   };
 
   const [type, setType] = useState('residencial');
-  const [bill, setBill] = useState(RANGES.residencial.min);
+  const [bill, setBill] = useState(RANGES.residencial.start);
 
   const cfg = RANGES[type];
   const coverage = cfg.coverage;
@@ -345,7 +346,7 @@ function Calculator() {
   // Cambia de categoría y reubica la factura dentro del nuevo rango.
   const handleTypeChange = (t) => {
     setType(t);
-    setBill(RANGES[t].min);
+    setBill(RANGES[t].start || RANGES[t].min);
   };
 
   const rate = 0.22;
@@ -422,15 +423,16 @@ function Calculator() {
 
           <div className="calc-results">
             <div className="calc-stat">
-              <div className="stat-label">Ahorro mensual estimado</div>
+              <div className="stat-label">Ahorro mensual estimado{cfg.note && '*'}</div>
               <div className="stat-val"><em>${monthlySavings.toFixed(0)}</em></div>
               <div className="stat-sub">≈ ${fmt(yearSavings)} al año en factura eléctrica.</div>
               <div className="stat-sub" style={{marginTop: 4}}>≈ ${fmt(savings25y)} ahorrado en 25 años (vida útil del sistema).</div>
+              {cfg.note && <div className="stat-sub" style={{marginTop: 12, fontSize: 12, fontStyle: 'italic', opacity: 0.8}}>{cfg.note}</div>}
             </div>
             <div className="calc-stat">
               <div className="stat-label">Tamaño de sistema sugerido</div>
               <div className="stat-val">{systemKWp} <em style={{fontSize: 32}}>kWp</em></div>
-              <div className="stat-sub">{panelsNeeded} paneles de 630W · cobertura aproximada del {(coverage*100).toFixed(0)}% de tu consumo.</div>
+              <div className="stat-sub">{panelsNeeded} paneles de 630W · cobertura de hasta el {(coverage*100).toFixed(0)}% de tu consumo.</div>
             </div>
             <div className="calc-stat">
               <div className="stat-label">Retorno de inversión</div>
