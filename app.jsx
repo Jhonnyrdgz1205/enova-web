@@ -574,6 +574,28 @@ function App() {
     r.setProperty('--serif', `'${tweaks.displayFont}', serif`);
   }, [tweaks]);
   
+  // Enlaces con # (p. ej. el de la bio: /calculadora). La página se dibuja después de que el
+  // navegador intenta bajar, así que bajamos nosotros y reajustamos mientras cargan las imágenes.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const go = () => {
+      const el = document.getElementById(id);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 28, behavior: "instant" });
+    };
+    const timers = [0, 300, 900, 1800].map((ms) => setTimeout(go, ms));
+    window.addEventListener("load", go);
+    // En cuanto la persona toca o desliza, dejamos de moverle la página.
+    const events = ["touchstart", "wheel", "keydown", "mousedown"];
+    const stop = () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener("load", go);
+      events.forEach((e) => window.removeEventListener(e, stop));
+    };
+    events.forEach((e) => window.addEventListener(e, stop, { passive: true }));
+    return stop;
+  }, []);
+
   // Mostrar/ocultar botón según scroll
   useEffect(() => {
     const btn = document.getElementById("scrollTopBtn");
